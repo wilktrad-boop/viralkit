@@ -36,6 +36,9 @@ const typeStyles: Record<string, string> = {
 
 const readingTime = Math.ceil(entry.body.split(/\s+/).length / 200);
 
+const affiliateMarkers = ['f.mtr.cool/', 'fpr=redisdead', 'join.buffer.com/'];
+const hasAffiliate = affiliateMarkers.some((m) => entry.body.includes(m) || (cta?.url ?? '').includes(m));
+
 const displayDate = new Date(date).toLocaleDateString('fr-FR', {
   day: 'numeric',
   month: 'long',
@@ -71,16 +74,21 @@ const toolName = type === 'avis' && rating ? title.split(/\s+[Aa]vis/)[0].trim()
 const ratingSchema = toolName
   ? {
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: toolName,
-      applicationCategory: 'WebApplication',
-      aggregateRating: {
-        '@type': 'AggregateRating',
+      '@type': 'Review',
+      itemReviewed: {
+        '@type': 'SoftwareApplication',
+        name: toolName,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+      },
+      reviewRating: {
+        '@type': 'Rating',
         ratingValue: rating,
         bestRating: 10,
         worstRating: 0,
-        ratingCount: 1,
       },
+      author: { '@type': 'Organization', name: 'ViralKit', url: 'https://www.viralkit.fr' },
+      datePublished: date,
     }
   : null;
 
@@ -119,14 +127,16 @@ const hasToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length > 2
   <main class={`mx-auto max-w-5xl px-4 py-10 ${cta ? 'pb-28' : ''}`}>
 
     <!-- Disclosure affiliés -->
+    {hasAffiliate && (
     <div class="mb-8 flex items-start gap-2.5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-800 leading-relaxed">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <span>
-        Cet article contient des <strong>liens affiliés</strong>. Si vous achetez via ces liens, nous touchons une commission sans surcoût pour vous. Nos avis restent toujours indépendants.
+        Cet article contient des <strong>liens affiliés</strong>. Si vous achetez via ces liens, nous touchons une commission sans surcoût pour vous. L'éditeur de l'outil ne relit pas nos avis. <a href="/a-propos/" class="underline">Comment le site se finance</a>.
       </span>
     </div>
+    )}
 
     <!-- Grid: contenu + TOC sidebar -->
     <div class={hasToc ? 'lg:grid lg:grid-cols-[1fr_220px] lg:gap-14 lg:items-start' : ''}>

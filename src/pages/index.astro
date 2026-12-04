@@ -14,31 +14,31 @@ const stats = [
   { value: '15+', label: 'outils comparés' },
   { value: `${allArticles.length}`, label: 'articles' },
   { value: '100%', label: 'indépendant' },
-  { value: '2026', label: 'mis à jour' },
+  { value: 'déc. 2026', label: 'prix vérifiés' },
 ];
 
 const whyItems = [
   {
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
-    title: 'Tests réels',
-    desc: 'Chaque outil est testé pendant plusieurs semaines avant la publication de notre avis.',
+    title: 'Faits vérifiables',
+    desc: 'Fonctionnalités décrites d’après les pages officielles des éditeurs. Ce qui n’a pas pu être vérifié est signalé.',
   },
   {
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
     title: 'Prix à jour',
-    desc: 'Nous vérifions régulièrement les tarifs. Aucun avis avec des prix obsolètes.',
+    desc: 'Chaque tableau de prix indique la date de sa dernière vérification sur le site officiel.',
   },
   {
     icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`,
     title: 'Affiliés déclarés',
-    desc: 'Les liens affiliés sont clairement signalés. Nos avis restent toujours neutres.',
+    desc: 'Seuls Metricool, Buffer et Propulse.me nous versent une commission. Les liens concernés sont signalés.',
   },
 ];
 ---
 
 <Layout
   title="ViralKit — Les meilleurs outils pour Instagram, TikTok & YouTube"
-  description="Comparatifs indépendants et avis complets sur les meilleurs outils pour grandir sur Instagram, TikTok et YouTube. Tests réels, prix à jour, affiliés déclarés."
+  description="Comparatifs indépendants et avis complets sur les meilleurs outils pour grandir sur Instagram, TikTok et YouTube. Prix vérifiés à la source, liens affiliés déclarés."
 >
   <!-- Hero -->
   <section class="relative overflow-hidden py-16 md:py-20 px-4" style="background: #1a0a2e;">
@@ -76,44 +76,48 @@ const whyItems = [
           </div>
         </div>
 
-        <!-- Card outil vedette — Timevo -->
+        <!-- Card outil vedette — Metricool -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xl shadow-violet-900/20 p-6 flex flex-col gap-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded-md uppercase tracking-wide">
-              Solution complète
+              Notre choix planification
             </span>
-            <div class="flex gap-0.5 text-amber-400 text-base">
-              ★★★★★
-            </div>
+            <span class="text-sm font-semibold text-slate-700">9/10</span>
           </div>
           <div>
-            <h2 class="text-lg font-bold text-slate-900">Timevo</h2>
+            <h2 class="text-lg font-bold text-slate-900">Metricool</h2>
             <p class="mt-1 text-sm text-slate-500 leading-relaxed">
-              La solution tout-en-un pour gagner des abonnés sur Instagram : création de contenu automatisée, contact des leads et gestion de ta croissance au même endroit.
+              Planification et statistiques pour Instagram, TikTok, YouTube, LinkedIn et les autres réseaux, dans un seul outil. Plan gratuit pour une marque.
             </p>
           </div>
           <ul class="text-xs text-slate-500 space-y-1">
             <li class="flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-violet-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              Création de contenu automatisée
+              Plan gratuit sans carte bancaire
             </li>
             <li class="flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-violet-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              Contact et suivi des leads
+              Starter à 20 €/mois pour 5 marques
             </li>
             <li class="flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 text-violet-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              Croissance Instagram pilotée
+              Tarifs vérifiés le 4 décembre 2026
             </li>
           </ul>
-          <div class="pt-2 border-t border-slate-100">
+          <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
             <a
-              href="https://www.timevo.io/fr"
-              target="_blank"
-              rel="noopener"
+              href="/metricool-avis/"
               class="w-full text-center block bg-violet-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-violet-500 transition-colors"
             >
-              Découvrir Timevo →
+              Lire notre avis sur Metricool
+            </a>
+            <a
+              href="https://f.mtr.cool/TYKNIP"
+              target="_blank"
+              rel="nofollow noopener sponsored"
+              class="text-center text-xs text-slate-500 hover:text-violet-600"
+            >
+              Essayer Metricool gratuitement (lien affilié)
             </a>
           </div>
         </div>
